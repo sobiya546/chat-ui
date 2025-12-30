@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enhanced Chat UI</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e9edf5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .chat-container {
+    width: 400px;
+    max-height: 600px;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background-color: #2e3748;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f7f8fa;
+    scroll-behavior: smooth;
+  }
+
+  .chat-message {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 25px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.3s forwards;
+  }
+
+  .chat-message.bot {
+    background-color: #e2e5ed;
+    align-self: flex-start;
+  }
+
+  .chat-message.user {
+    background-color: #2e3748;
+    color: #fff;
+    align-self: flex-end;
+  }
+
+  .chat-message:hover {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .chat-message .checkbox-container {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2e3748;
+    cursor: pointer;
+  }
+
+  .chat-footer {
+    display: flex;
+    padding: 12px 15px;
+    background-color: #f0f2f5;
+    gap: 10px;
+  }
+
+  .chat-footer input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+  }
+
+  .chat-footer input:focus {
+    border-color: #2e3748;
+  }
+
+  .chat-footer button {
+    background-color: #2e3748;
+    border: none;
+    color: #fff;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+  }
+
+  .chat-footer button:hover {
+    background-color: #3c4560;
+    transform: scale(1.1);
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scrollbar styling */
+  .chat-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-body::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">Chat</div>
+
+  <div class="chat-body" id="chat-body">
+    <div class="chat-message bot">Hi! How are you?</div>
+    <div class="chat-message user">I'm good 😊 How about you?</div>
+    <div class="chat-message bot">Doing great! Working on a project.</div>
+    <div class="chat-message user">Nice 👍</div>
+    <div class="chat-message bot">
+      Please accept the terms:
+      <div class="checkbox-container">
+        <input type="checkbox" id="accept">
+        <label for="accept">I agree</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input type="text" id="messageInput" placeholder="Type a message...">
+    <button id="sendBtn">&#9658;</button>
+  </div>
+</div>
+
+<script>
+  const sendBtn = document.getElementById('sendBtn');
+  const messageInput = document.getElementById('messageInput');
+  const chatBody = document.getElementById('chat-body');
+
+  function addMessage(text, sender = 'user') {
+    if(text.trim() === '') return;
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('chat-message', sender);
+    msgDiv.textContent = text;
+    chatBody.appendChild(msgDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    msgDiv.style.animationDelay = '0s';
+    messageInput.value = '';
+  }
+
+  sendBtn.addEventListener('click', () => {
+    addMessage(messageInput.value);
+  });
+
+  messageInput.addEventListener('keypress', (e) => {
+    if(e.key === 'Enter') addMessage(messageInput.value);
+  });
+</script>
+
+</body>
+</html>
+
